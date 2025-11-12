@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Montir/Mekanik</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Kelola Montir/Mekanik</h2>
+        
+        <form id="mekanikForm">
+            <div class="form-group">
+                <label for="nama">Nama Mekanik</label>
+                <input type="text" id="nama" name="nama" placeholder="Lee Jeno">
+            </div>
+
+            <div class="form-group">
+                <label for="kategori">Kategori</label>
+                <select id="kategori" name="kategori">
+                    <option value="senior">Senior Mekanik</option>
+                    <option value="junior">Junior Mekanik</option>
+                    <option value="trainee">Trainee Mekanik</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="deskripsi">Deskripsi Skill</label>
+                <textarea id="deskripsi" name="deskripsi"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Kemampuan</label>
+                <div class="combined-row">
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service_ringan" name="kemampuan[]" value="service_ringan">
+                            <label for="service_ringan">Service Ringan</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service_besar" name="kemampuan[]" value="service_besar">
+                            <label for="service_besar">Service Besar</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="body_repair" name="kemampuan[]" value="body_repair">
+                            <label for="body_repair">Body Repair</label>
+                        </div>
+                    </div>
+                    <div class="photo-upload">
+                        <div class="photo-placeholder" id="photoPreview"></div>
+                        <label for="foto" class="upload-link">Upload Foto</label>
+                        <input type="file" id="foto" name="foto" accept="image/*">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="tempat_lahir">Tempat Lahir, Tanggal Lahir</label>
+                <div class="date-group">
+                    <input type="text" id="tempat_lahir" name="tempat_lahir" placeholder="Tempat Lahir">
+                    <input type="text" id="tanggal_lahir_display" name="tanggal_lahir_display" placeholder="dd/mm/yyyy">
+                    <div class="date-icon">
+                        📅
+                        <input type="date" id="tanggal_lahir" name="tanggal_lahir">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="telpon">Telpon</label>
+                <input type="tel" id="telpon" name="telpon">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Simpan</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Handle date picker
+        document.getElementById('tanggal_lahir').addEventListener('change', function() {
+            const date = new Date(this.value);
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            document.getElementById('tanggal_lahir_display').value = `${day}/${month}/${year}`;
+        });
+
+        // Handle photo upload
+        document.getElementById('foto').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const photoPreview = document.getElementById('photoPreview');
+                    photoPreview.innerHTML = `<img id="preview-image" src="${event.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Handle form submit
+        document.getElementById('mekanikForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const kemampuan = [];
+            document.querySelectorAll('input[name="kemampuan[]"]:checked').forEach(cb => {
+                kemampuan.push(cb.value);
+            });
+            
+            console.log('Data Form:');
+            console.log('Nama:', formData.get('nama'));
+            console.log('Kategori:', formData.get('kategori'));
+            console.log('Deskripsi Skill:', formData.get('deskripsi'));
+            console.log('Kemampuan:', kemampuan.join(', '));
+            console.log('Tempat Lahir:', formData.get('tempat_lahir'));
+            console.log('Tanggal Lahir:', formData.get('tanggal_lahir'));
+            console.log('Telpon:', formData.get('telpon'));
+            
+            alert('Data berhasil disimpan! Lihat console untuk detail.');
+        });
+
+        // Handle form reset
+        document.querySelector('button[type="reset"]').addEventListener('click', function() {
+            setTimeout(() => {
+                document.getElementById('photoPreview').innerHTML = ''; 
+                document.getElementById('tanggal_lahir_display').value = '';
+            }, 0);
+        });
+    </script>
+</body>
+</html>
